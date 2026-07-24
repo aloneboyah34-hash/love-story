@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Dudu ❤️ Bubu</title>
+
+<style>
+
+/* =====================================
+   BASIC SETUP
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #ff6fa8 0%,
+        #8b326f 35%,
+        #260a2d 75%,
+        #100313 100%
+    );
+
+    color: white;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================
+   PAGE SYSTEM
+===================================== */
+
+.page {
+
+    min-height: 100vh;
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    animation:
+    pageIn 0.8s ease;
+
+}
+
+.page.active {
+
+    display: flex;
+
+}
+
+
+/* =====================================
+   TEXT
+===================================== */
+
+h1 {
+
+    font-size:
+    clamp(38px, 9vw, 70px);
+
+    margin-bottom: 20px;
+
+}
+
+h2 {
+
+    font-size:
+    clamp(26px, 6vw, 45px);
+
+    margin-bottom: 20px;
+
+    color: #ffd0e3;
+
+}
+
+h3 {
+
+    font-size: 25px;
+
+    margin: 15px;
+
+}
+
+p {
+
+    max-width: 700px;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+    margin: 15px auto;
+
+}
+
+.highlight {
+
+    color: #ffd0e3;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================
+   GLASS BOX
+===================================== */
+
+.box {
+
+    max-width: 700px;
+
+    padding: 30px;
+
+    border-radius: 30px;
+
+    background:
+    rgba(255,255,255,0.12);
+
+    border:
+    1px solid
+    rgba(255,255,255,0.25);
+
+    backdrop-filter:
+    blur(15px);
+
+    box-shadow:
+    0 15px 50px
+    rgba(0,0,0,0.3);
+
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+
+    border: none;
+
+    padding: 15px 28px;
+
+    margin: 10px;
+
+    border-radius: 50px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: white;
+
+    cursor: pointer;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4f91,
+        #ff176e
+    );
+
+    box-shadow:
+    0 8px 25px
+    rgba(0,0,0,0.3);
+
+    transition:
+    0.3s;
+
+}
+
+button:hover {
+
+    transform:
+    scale(1.08);
+
+}
+
+button:active {
+
+    transform:
+    scale(0.95);
+
+}
+
+.secondary {
+
+    background:
+    rgba(255,255,255,0.15);
+
+}
+
+
+/* =====================================
+   DATE
+===================================== */
+
+.date {
+
+    font-size:
+    clamp(35px, 8vw, 65px);
+
+    color: #ffd0e3;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    margin: 20px;
+
+}
+
+
+/* =====================================
+   PHOTO
+===================================== */
+
+.photo-box {
+
+    width: 280px;
+
+    height: 350px;
+
+    margin: 25px auto;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    border:
+    3px solid
+    #ff9ac5;
+
+    box-shadow:
+    0 0 40px
+    rgba(255,100,180,0.7);
+
+    animation:
+    photoGlow 3s infinite alternate;
+
+}
+
+.photo-box img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+/* =====================================
+   HEART GAME
+===================================== */
+
+#gameArea {
+
+    position: relative;
+
+    width: 90vw;
+
+    max-width: 700px;
+
+    height: 400px;
+
+    margin: 20px auto;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    background:
+    rgba(0,0,0,0.2);
+
+    border:
+    2px solid
+    rgba(255,255,255,0.2);
+
+}
+
+.game-heart {
+
+    position: absolute;
+
+    font-size: 40px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    animation:
+    heartFloat 4s linear forwards;
+
+}
+
+.score {
+
+    font-size: 25px;
+
+    color: #ffd0e3;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================
+   HUG
+===================================== */
+
+.hug {
+
+    font-size: 90px;
+
+    animation:
+    hugAnimation 1.5s infinite;
+
+}
+
+
+/* =====================================
+   REASONS
+===================================== */
+
+.reason {
+
+    min-height: 100px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    margin: 20px auto;
+
+    max-width: 600px;
+
+    border-radius: 20px;
+
+    background:
+    rgba(255,255,255,0.1);
+
+    font-size: 22px;
+
+    color: #ffe1ed;
+
+}
+
+
+/* =====================================
+   FINAL
+===================================== */
+
+.forever {
+
+    font-size:
+    clamp(35px, 8vw, 65px);
+
+    color: #ffd0e3;
+
+    animation:
+    heartbeat 2s infinite;
+
+}
+
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+.heart {
+
+    position: fixed;
+
+    bottom: -60px;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    animation:
+    floatUp 6s linear forwards;
+
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes pageIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+        translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+
+@keyframes photoGlow {
+
+    from {
+
+        box-shadow:
+        0 0 20px
+        rgba(255,100,180,0.4);
+
+    }
+
+    to {
+
+        box-shadow:
+        0 0 50px
+        rgba(255,100,180,0.9);
+
+    }
+
+}
+
+
+@keyframes hugAnimation {
+
+    0%,100% {
+
+        transform:
+        scale(1);
+
+    }
+
+    50% {
+
+        transform:
+        scale(1.2);
+
+    }
+
+}
+
+
+@keyframes heartbeat {
+
+    0%,100% {
+
+        transform:
+        scale(1);
+
+    }
+
+    50% {
+
+        transform:
+        scale(1.08);
+
+    }
+
+}
+
+
+@keyframes floatUp {
+
+    0% {
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+        translateY(-110vh)
+        rotate(360deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+@keyframes heartFloat {
+
+    from {
+
+        transform:
+        translateY(0);
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        transform:
+        translateY(-450px);
+
+        opacity: 0;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     STAGE 1
+===================================== -->
+
+<section
+class="page active"
+id="page1">
+
+<div class="box">
+
+<h1>
+🚨
+</h1>
+
+<h2>
+BUBU EMERGENCY DETECTED
+</h2>
+
+<p>
+
+<b>Status:</b>
+😭 Crying
+
+<br>
+
+<b>Reason:</b>
+Movie cancel + parents scolding
+
+<br>
+
+<b>Emergency Level:</b>
+🚨 VERY HIGH
+
+<br><br>
+
+<b>Treatment:</b>
+
+<br>
+
+Immediate
+<span class="highlight">
+Dudu Intervention ❤️
+</span>
+
+</p>
+
+<p>
+
+Bubu...
+
+<br><br>
+
+I know innaiku
+nee romba upset ah irukka.
+
+<br><br>
+
+Aana don't worry...
+
+<br>
+
+<b>
+Un Dudu is here. ❤️
+</b>
+
+</p>
+
+<button
+onclick="nextPage(2)">
+
+Start Rescue Mission 🚨
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 2
+===================================== -->
+
+<section
+class="page"
+id="page2">
+
+<div class="box">
+
+<h2>
+Bubu oda Mood Check 🥺
+</h2>
+
+<p>
+
+Ippo sollu Bubu...
+
+<br>
+
+Un mood epdi irukku?
+
+</p>
+
+<button
+onclick="nextPage(3)">
+
+😭 Romba Sad
+
+</button>
+
+<button
+onclick="nextPage(3)">
+
+🥺 Dudu Venum
+
+</button>
+
+<button
+onclick="nextPage(3)">
+
+😂 Sirikka Venum
+
+</button>
+
+<p>
+
+Whatever you choose...
+
+<br>
+
+Dudu is staying here. ❤️
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 3
+===================================== -->
+
+<section
+class="page"
+id="page3">
+
+<div class="box">
+
+<h2>
+🎬 Today's Movie Story
+</h2>
+
+<p>
+
+Movie cancel aayiduchu... 😭
+
+<br><br>
+
+Parents scold pannitanga... 🥺
+
+<br><br>
+
+So today's movie
+namma paaka mudiyala.
+
+<br><br>
+
+But...
+
+<br>
+
+<b>
+Dudu has a better movie idea. 😂
+</b>
+
+</p>
+
+<h3>
+
+🎬 BUBU VS THE CANCELLED MOVIE
+
+</h3>
+
+<p>
+
+⭐ Hero:
+<b>Dudu</b>
+
+<br>
+
+👑 Heroine:
+<b>Bubu</b>
+
+<br>
+
+😡 Villain:
+<b>Cancelled Movie</b>
+
+<br>
+
+🎭 Director:
+<b>Dudu</b>
+
+<br>
+
+🍿 Budget:
+<b>2 Imaginary Popcorns</b>
+
+</p>
+
+<button
+onclick="nextPage(4)">
+
+Okay Dudu 😂
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 4
+===================================== -->
+
+<section
+class="page"
+id="page4">
+
+<div class="box">
+
+<h2>
+Bubu... Konjam Listen Pannu ❤️
+</h2>
+
+<p>
+
+Innaiku nadandhadhu
+unakku kashtama irukkum.
+
+<br><br>
+
+Adhu okay.
+
+<br><br>
+
+Nee azhanum na azhu.
+
+<br>
+
+Kovama irundha kovapadu.
+
+<br>
+
+Enkitta ellame sollu.
+
+<br><br>
+
+Aana...
+
+<br>
+
+<b>
+Thaniya feel panna koodadhu.
+</b>
+
+<br><br>
+
+Because...
+
+<br><br>
+
+<span class="highlight">
+DUDU IS HERE. ❤️
+</span>
+
+</p>
+
+<p>
+
+Nee happy ah irundha,
+naan un kooda happy ah iruppen.
+
+<br>
+
+Nee sad ah irundha,
+naan un pakkathula iruppen.
+
+<br><br>
+
+That's my promise.
+
+❤️
+
+</p>
+
+<button
+onclick="nextPage(5)">
+
+Ippo Game Time 🎮
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 5
+===================================== -->
+
+<section
+class="page"
+id="page5">
+
+<h2>
+🎮 BUBU HAPPINESS GAME 🎮
+</h2>
+
+<p>
+
+10 hearts catch pannu! ❤️
+
+<br>
+
+Each heart = konjam sadness less.
+
+<br><br>
+
+Ready?
+
+</p>
+
+<div class="score">
+
+Hearts:
+<span id="score">
+0
+</span>
+/
+10
+
+</div>
+
+<div id="gameArea">
+
+</div>
+
+<button
+onclick="startGame()">
+
+Start Game ❤️
+
+</button>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 6
+===================================== -->
+
+<section
+class="page"
+id="page6">
+
+<div class="box">
+
+<div class="hug">
+
+🤗
+
+</div>
+
+<h2>
+
+VIRTUAL HUG LOADING...
+
+</h2>
+
+<p>
+
+Bubu inga vaa...
+
+<br><br>
+
+Dudu oda special
+virtual hug ready.
+
+<br><br>
+
+🫂❤️🫂❤️🫂
+
+</p>
+
+<button
+onclick="hugComplete()">
+
+HUG ME DUDU ❤️
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 7
+===================================== -->
+
+<section
+class="page"
+id="page7">
+
+<div class="box">
+
+<h2>
+
+💕 Why Dudu Loves Bubu 💕
+
+</h2>
+
+<div
+class="reason"
+id="reason">
+
+Click the button
+to find out...
+
+</div>
+
+<button
+onclick="showReason()">
+
+One More Reason ❤️
+
+</button>
+
+<br>
+
+<button
+onclick="nextPage(8)">
+
+Ippo Next 🥺
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 8
+===================================== -->
+
+<section
+class="page"
+id="page8">
+
+<div class="box">
+
+<h2>
+
+🤫 Secret Message For Bubu
+
+</h2>
+
+<p>
+
+Idhu unakku mattum.
+
+<br><br>
+
+Life-la ellame
+namma plan panna madhiri
+nadakkaadhu.
+
+<br><br>
+
+Sometimes happy days...
+
+<br>
+
+Sometimes bad days...
+
+<br><br>
+
+Aana oru vishayam mattum
+maaradhu.
+
+<br><br>
+
+<b>
+Unakku Dudu iruppan.
+</b>
+
+❤️
+
+</p>
+
+<p>
+
+Nee happy ah irundha,
+naan celebrate pannuven.
+
+<br>
+
+Nee sad ah irundha,
+naan un pakkathula iruppen.
+
+<br>
+
+Nee azhudha,
+naan un tears wipe panna try pannuven.
+
+<br><br>
+
+<b>
+Because you're my Bubu. ❤️
+</b>
+
+</p>
+
+<button
+onclick="nextPage(9)">
+
+One Last Surprise 🎁
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 9
+===================================== -->
+
+<section
+class="page"
+id="page9">
+
+<div class="box">
+
+<h1>
+🎉
+</h1>
+
+<h2>
+
+MISSION SUCCESS!
+
+</h2>
+
+<p>
+
+🚨 Emergency Status:
+
+<br><br>
+
+😭 Sadness:
+❌
+
+<br>
+
+😡 Bad Mood:
+❌
+
+<br>
+
+🎬 Cancelled Movie:
+❌
+
+<br>
+
+🥺 Crying:
+❌
+
+<br><br>
+
+😂❤️
+
+<b>
+BUBU SMILE DETECTED!
+</b>
+
+</p>
+
+<p>
+
+Mission complete...
+
+<br><br>
+
+But Dudu's duty
+will continue forever.
+
+❤️
+
+</p>
+
+<button
+onclick="nextPage(10)">
+
+Final Message ❤️
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================
+     STAGE 10
+===================================== -->
+
+<section
+class="page"
+id="page10">
+
+<h2>
+
+Bubu... ❤️
+
+</h2>
+
+<div class="photo-box">
+
+<img
+src="your-photo.jpg"
+alt="Dudu and Bubu">
+
+</div>
+
+<p>
+
+Innaiku movie pogala...
+
+<br><br>
+
+Maybe innaiku
+namma plan work aagala.
+
+<br><br>
+
+But it's okay Bubu.
+
+<br><br>
+
+Namma story-la
+oru bad day vandhuduchu.
+
+<br>
+
+Adhu namma whole story-ah
+maatha mudiyadhu. ❤️
+
+</p>
+
+<p>
+
+Whatever happens...
+
+<br><br>
+
+<b>
+Un Dudu inga dhan iruppan.
+</b>
+
+<br><br>
+
+Nee happy ah irundhaalum...
+
+<br>
+
+Nee sad ah irundhaalum...
+
+<br>
+
+Nee kovama irundhaalum...
+
+<br>
+
+Nee azhudhaalum...
+
+<br><br>
+
+<b>
+I'm here.
+</b>
+
+❤️
+
+</p>
+
+<div class="date">
+
+01.06.2025
+
+</div>
+
+<p>
+
+Namma story start aana day.
+
+<br><br>
+
+And this story...
+
+</p>
+
+<h1 class="forever">
+
+Forever Loading... ♾️
+
+</h1>
+
+<h2>
+
+DUDU ❤️ BUBU
+
+</h2>
+
+<p>
+
+Unakku oru smile varra varaikum...
+
+<br>
+
+<b>
+Dudu give up panna maatan.
+</b>
+
+🥹❤️
+
+<br><br>
+
+Always yours,
+
+<br>
+
+<b>
+Charan Sanjay
+</b>
+
+<br>
+
+Your Dudu ❤️
+
+</p>
+
+</section>
+
+
+
+<script>
+
+/* =====================================
+   PAGE NAVIGATION
+===================================== */
+
+function nextPage(number) {
+
+    document
+    .querySelectorAll(".page")
+    .forEach(function(page) {
+
+        page.classList.remove(
+            "active"
+        );
+
+    });
+
+    document
+    .getElementById(
+        "page" + number
+    )
+    .classList.add(
+        "active"
+    );
+
+    window.scrollTo(
+        0,
+        0
+    );
+
+}
+
+
+/* =====================================
+   HEART GAME
+===================================== */
+
+let score = 0;
+
+let gameRunning = false;
+
+
+function startGame() {
+
+    if (gameRunning) {
+
+        return;
+
+    }
+
+    gameRunning = true;
+
+    score = 0;
+
+    document
+    .getElementById(
+        "score"
+    )
+    .innerText = score;
+
+
+    const gameArea =
+    document
+    .getElementById(
+        "gameArea"
+    );
+
+
+    let heartsCreated = 0;
+
+
+    const gameInterval =
+    setInterval(
+
+        function() {
+
+            if (
+                heartsCreated >= 15 ||
+                score >= 10
+            ) {
+
+                clearInterval(
+                    gameInterval
+                );
+
+                gameRunning = false;
+
+                return;
+
+            }
+
+
+            createGameHeart();
+
+            heartsCreated++;
+
+        },
+
+        500
+
+    );
+
+}
+
+
+function createGameHeart() {
+
+    const gameArea =
+    document
+    .getElementById(
+        "gameArea"
+    );
+
+
+    const heart =
+    document
+    .createElement(
+        "div"
+    );
+
+
+    heart.className =
+    "game-heart";
+
+
+    heart.innerText =
+    "❤️";
+
+
+    heart.style.left =
+    Math.random()
+    * 85
+    + "%";
+
+
+    heart.style.top =
+    (
+        60 +
+        Math.random()
+        * 250
+    )
+    + "px";
+
+
+    heart.onclick =
+    function() {
+
+        score++;
+
+        document
+        .getElementById(
+            "score"
+        )
+        .innerText =
+        score;
+
+
+        heart.remove();
+
+        createSmallHearts();
+
+
+        if (score >= 10) {
+
+            setTimeout(
+
+                function() {
+
+                    nextPage(6);
+
+                },
+
+                700
+
+            );
+
+        }
+
+    };
+
+
+    gameArea
+    .appendChild(
+        heart
+    );
+
+
+    setTimeout(
+
+        function() {
+
+            if (
+                heart.parentElement
+            ) {
+
+                heart.remove();
+
+            }
+
+        },
+
+        4000
+
+    );
+
+}
+
+
+/* =====================================
+   HUG
+===================================== */
+
+function hugComplete() {
+
+    createFloatingHearts();
+
+    setTimeout(
+
+        function() {
+
+            nextPage(7);
+
+        },
+
+        1200
+
+    );
+
+}
+
+
+/* =====================================
+   REASONS
+===================================== */
+
+const reasons = [
+
+    "Nee sirikkumbodhu romba cute ah irukka. 🥹❤️",
+
+    "Nee kovapattalum, enakku nee dhan venum. 😂❤️",
+
+    "Un kooda pesina time epdi pogudhu nu theriyave theriyadhu.",
+
+    "Nee enna vida konjam crazy... adhanala dhaan namma perfect match. 😂",
+
+    "Nee en Bubu. Adhu mattum podhum. ❤️",
+
+    "Un happiness enakku romba important.",
+
+    "Nee sad ah irukkumbodhu, un smile thirumba vara vekkanum nu thonum.",
+
+    "Namma story enakku romba special. 01.06.2025 ❤️",
+
+    "Whatever happens, I still choose you. ❤️",
+
+    "Because life is better when Dudu has Bubu. 🥹❤️"
+
+];
+
+
+let reasonIndex = 0;
+
+
+function showReason() {
+
+    const reason =
+    document
+    .getElementById(
+        "reason"
+    );
+
+
+    reason.innerText =
+    reasons[
+        reasonIndex
+    ];
+
+
+    reasonIndex++;
+
+
+    if (
+        reasonIndex >=
+        reasons.length
+    ) {
+
+        reasonIndex = 0;
+
+    }
+
+}
+
+
+/* =====================================
+   SMALL HEARTS
+===================================== */
+
+function createSmallHearts() {
+
+    for (
+        let i = 0;
+        i < 5;
+        i++
+    ) {
+
+        const heart =
+        document
+        .createElement(
+            "div"
+        );
+
+
+        heart.className =
+        "heart";
+
+
+        heart.innerText =
+        "❤️";
+
+
+        heart.style.left =
+        Math.random()
+        * 100
+        + "vw";
+
+
+        heart.style.fontSize =
+        "25px";
+
+
+        document
+        .body
+        .appendChild(
+            heart
+        );
+
+
+        setTimeout(
+
+            function() {
+
+                heart.remove();
+
+            },
+
+            6000
+
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+function createFloatingHearts() {
+
+    for (
+        let i = 0;
+        i < 50;
+        i++
+    ) {
+
+        setTimeout(
+
+            function() {
+
+                const heart =
+                document
+                .createElement(
+                    "div"
+                );
+
+
+                heart.className =
+                "heart";
+
+
+                const emojis = [
+
+                    "❤️",
+                    "💗",
+                    "💖",
+                    "💕",
+                    "💞",
+                    "🥹"
+
+                ];
+
+
+                heart.innerText =
+                emojis[
+                    Math.floor(
+                        Math.random()
+                        *
+                        emojis.length
+                    )
+                ];
+
+
+                heart.style.left =
+                Math.random()
+                * 100
+                + "vw";
+
+
+                heart.style.fontSize =
+                (
+                    15 +
+                    Math.random()
+                    * 30
+                )
+                + "px";
+
+
+                document
+                .body
+                .appendChild(
+                    heart
+                );
+
+
+                setTimeout(
+
+                    function() {
+
+                        heart.remove();
+
+                    },
+
+                    7000
+
+                );
+
+            },
+
+            i * 80
+
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
